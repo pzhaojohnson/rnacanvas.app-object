@@ -318,6 +318,9 @@ export class RNAcanvas {
 
     $(this.drawing.domNode).css(this.#interactionStyles);
 
+    // otherwise the default browser drag-and-drop behavior might happen
+    this.drawing.domNode.addEventListener('dragstart', event => event.preventDefault(), { capture: true });
+
     this.#drawingBackgroundColor = new BackgroundColor(this.drawing);
 
     // give the app a gray and white checkerboard backdrop by default
@@ -340,6 +343,12 @@ export class RNAcanvas {
     this.overlaidDrawing.domNode.style.top = '0px';
     this.overlaidDrawing.domNode.style.left = '0px';
     this.overlaidDrawing.domNode.style.pointerEvents = 'none';
+
+    this.overlaidDrawing.domNode.style.userSelect = 'none';
+    this.overlaidDrawing.domNode.style.webkitUserSelect = 'none';
+
+    // otherwise the default browser drag-and-drop behavior might happen
+    this.overlaidDrawing.domNode.addEventListener('dragstart', event => event.preventDefault(), { capture: true });
 
     // updates the boundaries and scalings of the overlaid drawing to match the main drawing of the app
     let overlaidDrawingResizer = new MutationObserver(() => {
